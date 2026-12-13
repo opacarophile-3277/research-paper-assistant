@@ -1,0 +1,250 @@
+
+[
+  {
+    "id": "q01",
+    "type": "fact",
+    "question": "What is the main objective of the Native Network Anatomy (NaNA) framework?",
+    "answer": "To provide a training-free framework for mechanistically interpreting Transformer MLP layers by decomposing their weight matrices into interpretable singular subspaces.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [1, 2]
+  },
+  {
+    "id": "q02",
+    "type": "fact",
+    "question": "What are Detector-Effector Units (DEUs)?",
+    "answer": "DEUs are rank-1 subspaces obtained through SVD, consisting of a detector vector, an effector vector, and a singular value representing signal gain.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [1, 3]
+  },
+  {
+    "id": "q03",
+    "type": "fact",
+    "question": "What role does the right singular vector play in a Detector-Effector Unit?",
+    "answer": "The right singular vector acts as a detector that measures the alignment of the input representation with a particular latent direction.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [2, 3]
+  },
+  {
+    "id": "q04",
+    "type": "fact",
+    "question": "What role does the left singular vector play in a Detector-Effector Unit?",
+    "answer": "The left singular vector acts as an effector that determines the direction of the resulting output update in the MLP.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [2, 3]
+  },
+  {
+    "id": "q05",
+    "type": "fact",
+    "question": "What is Subspace Contribution Analysis (SCA)?",
+    "answer": "SCA is a training-free method that quantifies the contribution of individual DEU subspaces to a target token prediction using detector and effector alignment.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [1, 3]
+  },
+  {
+    "id": "q06",
+    "type": "fact",
+    "question": "How is the contribution of an individual DEU subspace calculated in SCA?",
+    "answer": "It is calculated as ci = (σi viᵀ x)(t* ui), combining the detector activation and the effector alignment with the target embedding.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [3]
+  },
+  {
+    "id": "q07",
+    "type": "fact",
+    "question": "What are the three types of spectral interventions introduced in the NaNA framework?",
+    "answer": "Top-k reconstruction, subspace ablation, and scaling directional sensitivity.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [4]
+  },
+  {
+    "id": "q08",
+    "type": "fact",
+    "question": "Which GPT-2 model variants are used to evaluate the NaNA framework?",
+    "answer": "GPT-2, GPT2-Medium, GPT2-Large, and GPT2-XL.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [4]
+  },
+  {
+    "id": "q09",
+    "type": "fact",
+    "question": "What happens when the top-5 high-contribution subspaces are used to reconstruct the MLP layers in the positive semantics case study?",
+    "answer": "Reconstruction using only the top-5 subspaces is sufficient to restore the target token 'happy' for the prompt 'The cat looks very'.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [5]
+  },
+  {
+    "id": "q10",
+    "type": "fact",
+    "question": "What computational efficiency improvement does NaNA achieve compared with SAEs and TransCoders on GPT2-XL?",
+    "answer": "NaNA completes pathway extraction and local interpretation in 8.59 minutes, whereas SAEs or TransCoders take over 24 hours on a single A100 GPU.",
+    "paper": "svd-1.pdf",
+    "page_numbers": [8]
+  },
+  {
+    "id": "q11",
+    "type": "fact",
+    "question": "What is the central idea behind the Beyond Components approach?",
+    "answer": "It decomposes Transformer attention heads and MLP layers into orthogonal singular directions to identify multiple independent computational subfunctions within individual components.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [1, 2]
+  },
+  {
+    "id": "q12",
+    "type": "fact",
+    "question": "Which three benchmark tasks are used to evaluate the directional interpretability approach?",
+    "answer": "Indirect Object Identification (IOI), Gender Pronoun Resolution (GP), and Greater Than (GT).",
+    "paper": "svd-2.pdf",
+    "page_numbers": [1, 6]
+  },
+  {
+    "id": "q13",
+    "type": "fact",
+    "question": "What is the purpose of augmenting Transformer weight matrices with biases?",
+    "answer": "It incorporates weights and biases into a unified linear representation, allowing SVD to be applied consistently across attention and MLP components.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [3, 4]
+  },
+  {
+    "id": "q14",
+    "type": "fact",
+    "question": "What is the mathematical form of the masked transformation introduced in the directional masking method?",
+    "answer": "The masked transformation is defined as W̃aug = UΣMVᵀ, where M is a learnable diagonal mask that controls the contribution of individual singular directions.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [4]
+  },
+  {
+    "id": "q15",
+    "type": "fact",
+    "question": "What is the optimization objective used to learn the directional masks?",
+    "answer": "LM = KL[p(y|x) || pM(y|x)] + λ||diag(M)||1, which balances behavioral fidelity with sparsity.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [5]
+  },
+  {
+    "id": "q16",
+    "type": "fact",
+    "question": "Why does the paper retain only the masked component for QK matrices instead of including the complementary subspace?",
+    "answer": "Including complementary QK subspaces could create multiple incompatible attention similarity kernels within a single softmax, causing interference and spurious correlations.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [5]
+  },
+  {
+    "id": "q17",
+    "type": "fact",
+    "question": "Which pretrained language model is used for the experiments in Beyond Components?",
+    "answer": "GPT-2 Small, containing 124 million parameters.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [6, 19]
+  },
+  {
+    "id": "q18",
+    "type": "fact",
+    "question": "What does the Indirect Object Identification (IOI) task evaluate?",
+    "answer": "It evaluates the model's ability to resolve coreference between proper names by predicting the name that is not the subject of the final clause.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [19]
+  },
+  {
+    "id": "q19",
+    "type": "fact",
+    "question": "What are Logit Receptors in the Beyond Components paper?",
+    "answer": "Logit Receptors are fixed directions in logit space derived from the singular vectors of augmented OV matrices, corresponding to stable vocabulary preferences whose activation strengths depend on the input context.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [2, 20, 21]
+  },
+  {
+    "id": "q20",
+    "type": "fact",
+    "question": "What hardware was used to conduct the experiments in Beyond Components?",
+    "answer": "A single NVIDIA A40 GPU with 48 GB of VRAM.",
+    "paper": "svd-2.pdf",
+    "page_numbers": [19]
+  },
+  {
+    "id": "q21",
+    "type": "multi-paper",
+    "question": "How do the NaNA framework and the Beyond Components approach use SVD for Transformer interpretability?",
+    "answer": "Both decompose Transformer weight matrices into orthogonal rank-1 singular directions to reveal interpretable computational subspaces. NaNA focuses on MLP projections and uses DEUs and SCA to identify target-specific pathways, whereas Beyond Components analyzes both attention and MLP components using learnable directional masks.",
+    "paper": ["svd-1.pdf", "svd-2.pdf"],
+    "page_numbers": {
+      "svd-1.pdf": [2, 3],
+      "svd-2.pdf": [3, 4]
+    }
+  },
+  {
+    "id": "q22",
+    "type": "multi-paper",
+    "question": "How do the two papers differ in their approach to selecting functionally important singular directions?",
+    "answer": "NaNA selects directions using SCA scores based on input activation and target-effector alignment. Beyond Components learns diagonal masks through an optimization objective combining KL divergence and L1 regularization.",
+    "paper": ["svd-1.pdf", "svd-2.pdf"],
+    "page_numbers": {
+      "svd-1.pdf": [3],
+      "svd-2.pdf": [4, 5]
+    }
+  },
+  {
+    "id": "q23",
+    "type": "multi-paper",
+    "question": "What is the role of causal interventions in both interpretability frameworks?",
+    "answer": "Both use interventions to test whether identified singular directions are functionally important. NaNA uses reconstruction, ablation, and scaling of DEUs, while Beyond Components uses learned directional masks and activation-level interventions to examine their effects on model predictions.",
+    "paper": ["svd-1.pdf", "svd-2.pdf"],
+    "page_numbers": {
+      "svd-1.pdf": [4, 5, 6],
+      "svd-2.pdf": [5, 6, 20, 21]
+    }
+  },
+  {
+    "id": "q24",
+    "type": "multi-paper",
+    "question": "What common limitation of component-level interpretability motivates the approaches presented in both papers?",
+    "answer": "Treating Transformer components as indivisible units can overlook multiple independent or overlapping computations occurring within individual components. Both papers address this by analyzing finer-grained singular subspaces.",
+    "paper": ["svd-1.pdf", "svd-2.pdf"],
+    "page_numbers": {
+      "svd-1.pdf": [1, 2],
+      "svd-2.pdf": [1, 2]
+    }
+  },
+  {
+    "id": "q25",
+    "type": "multi-paper",
+    "question": "What is the main difference between the computational scope of NaNA and Beyond Components?",
+    "answer": "NaNA primarily analyzes MLP up-projection and down-projection matrices, whereas Beyond Components extends directional decomposition to attention QK and OV transformations as well as MLP input and output projections.",
+    "paper": ["svd-1.pdf", "svd-2.pdf"],
+    "page_numbers": {
+      "svd-1.pdf": [2, 3],
+      "svd-2.pdf": [3, 4]
+    }
+  },
+  {
+    "id": "q26",
+    "type": "unanswerable",
+    "question": "What exact dataset was used to pre-train the GPT-2 models evaluated in the NaNA experiments?",
+    "answer": "The paper does not specify the exact pre-training dataset used for the evaluated GPT-2 models.",
+    "paper": "svd-1.pdf",
+    "page_numbers": []
+  },
+  {
+    "id": "q27",
+    "type": "unanswerable",
+    "question": "What is the exact numerical accuracy of NaNA compared with SAEs on every individual example in the Anchor Cases dataset?",
+    "answer": "The paper does not provide exact per-example accuracy values for every Anchor Case.",
+    "paper": "svd-1.pdf",
+    "page_numbers": []
+  },
+  {
+    "id": "q28",
+    "type": "unanswerable",
+    "question": "What is the exact number of training tokens used to originally pre-train GPT-2 Small in the Beyond Components experiments?",
+    "answer": "The paper does not report the exact number of training tokens used during the original GPT-2 Small pre-training.",
+    "paper": "svd-2.pdf",
+    "page_numbers": []
+  },
+  {
+    "id": "q28",
+    "type": "unanswerable",
+    "question": "who is prime-minister of india?",
+    "answer": "The paper does not report the exact number of training tokens used during the original pre-training.",
+    "paper": "",
+    "page_numbers": []
+  }
+]
